@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 700px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 800px;
+            }
+        }
+
+        .header {
+            background: linear-gradient(to right, #e91e63, #9c27b0);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            padding: 0 10px;
+        }
+
+        .header p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            opacity: 0.9;
+        }
+
+        .heart {
+            color: #ff4081;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin: 0 5px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .content {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 40px;
+            }
+        }
+
+        .message {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+            padding: 20px 15px;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            border-left: 5px solid #e91e63;
+        }
+
+        .question {
+            color: #e91e63;
+            margin: 20px 0;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            padding: 0 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 480px) {
+            .options {
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .options {
+                gap: 30px;
+            }
+        }
+
+        .btn {
+            padding: clamp(15px, 4vw, 18px) clamp(30px, 6vw, 45px);
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        @media (min-width: 480px) {
+            .btn {
+                width: auto;
+                min-width: 180px;
+            }
+        }
+
+        .yes-btn {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+        }
+
+        .yes-btn:active {
+            background: linear-gradient(to right, #388E3C, #689F38);
+            transform: translateY(2px);
+        }
+
+        @media (hover: hover) {
+            .yes-btn:hover {
+                background: linear-gradient(to right, #388E3C, #689F38);
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+            }
+        }
+
+        .no-btn {
+            background: linear-gradient(to right, #f44336, #FF9800);
+            color: white;
+        }
+
+        .no-btn:active {
+            background: linear-gradient(to right, #d32f2f, #F57C00);
+            transform: translateY(2px);
+        }
+
+        @media (hover: hover) {
+            .no-btn:hover {
+                background: linear-gradient(to right, #d32f2f, #F57C00);
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(244, 67, 54, 0.3);
+            }
+        }
+
+        .response {
+            margin-top: 25px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: bold;
+            color: #e91e63;
+            min-height: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 0 10px;
+        }
+
+        .response.show {
+            opacity: 1;
+        }
+
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(233, 30, 99, 0.6);
+            font-size: clamp(16px, 3vw, 24px);
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            padding: 15px;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+            background-color: #f5f5f5;
+            border-top: 1px solid #eee;
+        }
+
+        /* Love Letter Styles */
+        .love-letter-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.8s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .love-letter {
+            background: linear-gradient(135deg, #fffaf0, #ffe4e1);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: letterPop 1s ease;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes letterPop {
+            0% { transform: scale(0.8) translateY(50px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .love-letter img {
+            transition: transform 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .love-letter img:hover {
+            transform: scale(1.05);
+        }
+
+        .close-letter-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 30px;
+            background: linear-gradient(to right, #e91e63, #9c27b0);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .close-letter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        /* Portrait vs Landscape adjustments */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .container {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .options {
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .love-letter-container {
+                padding: 10px;
+            }
+            
+            .love-letter {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+
+        /* Prevent text selection on buttons */
+        .btn {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="heart fas fa-heart"></i> Valentine's Question <i class="heart fas fa-heart"></i></h1>
+            <p>A special question for a special person</p>
+        </div>
+        
+        <div class="content">
+            <div class="message">
+                <p>To the most stubborn and loving person in my life,</p>
+                <p>I know I've been distance for some time but that doesn't</p>
+                <p>mean I don't care .. surely how can I stay away from ur sexy waist, sexy lips nor ur sexy eyes.. HOW surely....</p>
+                <p>So I have one very important question to ask...</p>
+            </div>
+            
+            <h2 class="question">Will you be my Valentine? <i class="fas fa-heart" style="color: #e91e63;"></i></h2>
+            
+            <div class="options">
+                <button class="btn yes-btn" id="yesBtn">
+                    <i class="fas fa-check-circle" style="margin-right: 10px;"></i> YES!
+                </button>
+                <button class="btn no-btn" id="noBtn">
+                    <i class="fas fa-times-circle" style="margin-right: 10px;"></i> No
+                </button>
+            </div>
+            
+            <div class="response" id="responseMessage"></div>
+        </div>
+        
+        <div class="hearts-container" id="heartsContainer"></div>
+        
+        <div class="footer">
+            <p>Made by <i class="fas fa-heart" style="color: #e91e63;"></i> Him @KL</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile detection
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        
+        // Create floating hearts (fewer on mobile for performance)
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = isMobile ? 15 : 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 15 + 10}px`;
+                heart.style.animationDuration = `${Math.random() * 4 + 4}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Initialize hearts
+        createHearts();
+        
+        // Get DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const responseMessage = document.getElementById('responseMessage');
+        
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            responseMessage.textContent = isMobile ? "YAY! 💖" : "YAY! You've made me the happiest person! 💖";
+            responseMessage.classList.add('show');
+            
+            // Create celebration hearts with love letter
+            createCelebration();
+            
+            // Disable buttons after selection
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            yesBtn.style.opacity = '0.9';
+            noBtn.style.opacity = '0.6';
+            
+            // Change button styles
+            yesBtn.style.transform = 'scale(1.05)';
+            yesBtn.style.boxShadow = '0 0 20px rgba(76, 175, 80, 0.7)';
+            
+            // Vibrate on mobile if supported
+            if (isMobile && navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        });
+        
+        // No button click handler
+        let noClickCount = 0;
+        const noMessages = [
+            "Are you sure? 😢",
+            "Think about it again!",
+            "Pretty please? 🥺",
+            "I'll be really sad...",
+            "Just click YES already! 😉",
+            "Okay, I give up... just kidding, click YES!"
+        ];
+        
+        noBtn.addEventListener('click', function() {
+            noClickCount++;
+            
+            // Vibrate on mobile
+            if (isMobile && navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+            
+            if (noClickCount < noMessages.length) {
+                // Change the text of the No button
+                noBtn.innerHTML = `<i class="fas fa-times-circle" style="margin-right: 10px;"></i> ${noMessages[noClickCount - 1]}`;
+                
+                // Make Yes button bigger
+                const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = `${currentSize * 1.15}px`;
+                
+                // On mobile, just shake the button instead of moving it
+                if (isMobile) {
+                    noBtn.style.animation = 'none';
+                    setTimeout(() => {
+                        noBtn.style.animation = 'shake 0.5s';
+                    }, 10);
+                    
+                    // Add shake animation
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        @keyframes shake {
+                            0%, 100% {transform: translateX(0);}
+                            25% {transform: translateX(-10px);}
+                            75% {transform: translateX(10px);}
+                        }
+                    `;
+                    document.head.appendChild(style);
+                } else {
+                    // On desktop, move button to random position
+                    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+                    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = `${randomX}px`;
+                    noBtn.style.top = `${randomY}px`;
+                    noBtn.style.zIndex = '1000';
+                }
+            } else {
+                // After enough clicks, force a "yes" 😉
+                responseMessage.textContent = "I knew you'd say YES eventually! 😄💖";
+                responseMessage.classList.add('show');
+                
+                yesBtn.disabled = true;
+                noBtn.disabled = true;
+                yesBtn.style.opacity = '0.9';
+                noBtn.style.opacity = '0.6';
+                
+                createCelebration();
+            }
+        });
+        
+        // ====== ENHANCED CELEBRATION WITH LOVE LETTER ======
+        function createCelebration() {
+            const container = document.querySelector('.container');
+            const celebrationCount = isMobile ? 30 : 50;
+            
+            // Create floating hearts
+            for (let i = 0; i < celebrationCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.position = 'absolute';
+                    heart.style.color = ['#e91e63', '#9c27b0', '#ff4081', '#f44336'][Math.floor(Math.random() * 4)];
+                    heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${Math.random() * 100}%`;
+                    heart.style.zIndex = '1000';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.opacity = '0.9';
+                    heart.style.animation = `float ${Math.random() * 2 + 2}s ease-out forwards`;
+                    
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) heart.remove();
+                    }, 3000);
+                }, i * 80);
+            }
+            
+            // Wait a moment then show the love letter
+            setTimeout(() => {
+                createLoveLetter();
+            }, 1500);
+        }
+        
+        // Create the love letter with photos
+        function createLoveLetter() {
+            const content = document.querySelector('.content');
+            
+            // Create the letter container
+            const letterContainer = document.createElement('div');
+            letterContainer.className = 'love-letter-container';
+            
+            // Create the letter
+            const letter = document.createElement('div');
+            letter.className = 'love-letter';
+            
+            // Letter header
+            const letterHeader = document.createElement('div');
+            letterHeader.style.cssText = `
+                background: linear-gradient(to right, #e91e63, #9c27b0);
+                color: white;
+                padding: 25px;
+                text-align: center;
+                position: relative;
+            `;
+            letterHeader.innerHTML = `
+                <h2 style="font-size: ${isMobile ? '1.8rem' : '2.2rem'}; margin-bottom: 10px;">
+                    <i class="fas fa-heart"></i> My Promise to You <i class="fas fa-heart"></i>
+                </h2>
+                <p style="font-size: ${isMobile ? '1rem' : '1.1rem'}; opacity: 0.9;">A letter from my heart</p>
+            `;
+            
+            // Letter content
+            const letterContent = document.createElement('div');
+            letterContent.style.cssText = `
+                padding: ${isMobile ? '20px' : '40px'};
+                color: #333;
+                line-height: 1.8;
+            `;
+            
+            // Photos section - REPLACE THESE URLs WITH HER ACTUAL PHOTOS!
+            const photosSection = document.createElement('div');
+            photosSection.style.cssText = `
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+                margin: 30px 0;
+                padding: 20px;
+                background: rgba(233, 30, 99, 0.05);
+                border-radius: 15px;
+            `;
+            
+            // ====== IMPORTANT: REPLACE THESE WITH HER ACTUAL PHOTOS ======
+            // Add your photo URLs here (local or online)
+            const photoUrls = [
+                'her_photo_1.jpg',  // Replace with actual photo 1
+                'her_photo_2.jpg',  // Replace with actual photo 2
+                'her_photo_3.jpg',  // Replace with actual photo 3
+                'her_photo_4.jpg',  // Replace with actual photo 4
+                'her_photo_5.jpg',  // Replace with actual photo 5
+                'her_photo_6.jpg',  // Replace with actual photo 6
+            ];
+            
+            // Add instructions for photos
+            photosSection.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; margin-bottom: 15px;">
+                    <h3 style="color: #e91e63; font-size: 1.3rem;">
+                        <i class="fas fa-images"></i> Memories of You
+                    </h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">
+                        Each picture reminds me why I fell for you
+                    </p>
+                </div>
+            `;
+            
+            // Create photo elements
+            photoUrls.forEach((url, index) => {
+                const photoDiv = document.createElement('div');
+                photoDiv.style.cssText = `
+                    aspect-ratio: 1;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                    transition: transform 0.3s ease;
+                `;
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = `Memory ${index + 1}`;
+                img.style.cssText = `
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                `;
+                
+                // If image fails to load, show a placeholder
+                img.onerror = function() {
+                    this.src = `https://via.placeholder.com/300/ffafbd/ffffff?text=Memory+${index+1}`;
+                };
+                
+                photoDiv.appendChild(img);
+                photosSection.appendChild(photoDiv);
+            });
+            
+            // Message content - PERSONALIZE THIS!
+            letterContent.innerHTML = `
+                <div style="font-size: ${isMobile ? '1.1rem' : '1.3rem'}; text-align: center; margin-bottom: 25px;">
+                    <p style="margin-bottom: 15px;">My Dearest Love,</p>
+                    
+                    <p style="margin-bottom: 15px; color: #e91e63; font-weight: bold;">
+                        Thank you for saying YES! 💖
+                    </p>
+                    
+                    <p style="margin-bottom: 15px;">
+                        You have no idea how happy you've made me. From this moment on, 
+                        I promise to cherish every single moment with you.
+                    </p>
+                    
+                    <div style="background: rgba(233, 30, 99, 0.1); padding: 20px; border-radius: 15px; margin: 25px 0;">
+                        <h3 style="color: #e91e63; margin-bottom: 15px;">
+                            <i class="fas fa-handshake"></i> My Promises to You:
+                        </h3>
+                        <ul style="text-align: left; list-style: none; padding-left: 0;">
+                            <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <i class="fas fa-heart" style="color: #e91e63; position: absolute; left: 0;"></i>
+                                To always make you smile
+                            </li>
+                            <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <i class="fas fa-heart" style="color: #e91e63; position: absolute; left: 0;"></i>
+                                To be there for you, always
+                            </li>
+                            <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <i class="fas fa-heart" style="color: #e91e63; position: absolute; left: 0;"></i>
+                                To listen and understand you
+                            </li>
+                            <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                <i class="fas fa-heart" style="color: #e91e63; position: absolute; left: 0;"></i>
+                                To respect and cherish you
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <p style="margin-bottom: 15px; font-size: ${isMobile ? '1.2rem' : '1.4rem'}; color: #9c27b0; font-weight: bold;">
+                        <i class="fas fa-star"></i> I WON'T LET YOU DOWN, MY LOVE <i class="fas fa-star"></i>
+                    </p>
+                    
+                    <p style="margin-bottom: 15px;">
+                        You are the most humble,patient and caring girl ever caught by my heart
+                        so May FEB 14 be ur best moment in ur life....I love u so much..
+                    </p>
+                    
+                    <p style="font-style: italic; color: #666; margin-top: 25px;">
+                        Forever yours,
+                        <br>
+                        <span style="color: #e91e63; font-weight: bold;">[Vivan]</span>
+                    </p>
+                </div>
+            `;
+            
+            // Add photos to letter content
+            letterContent.appendChild(photosSection);
+            
+            // Close button
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'close-letter-btn';
+            closeBtn.innerHTML = '<i class="fas fa-times"></i> Close Letter';
+            closeBtn.onclick = () => {
+                letterContainer.remove();
+            };
+            
+            // Add touch effect for mobile
+            closeBtn.ontouchstart = () => {
+                closeBtn.style.transform = 'scale(0.95)';
+            };
+            closeBtn.ontouchend = () => {
+                closeBtn.style.transform = 'scale(1)';
+            };
+            
+            // Assemble the letter
+            letter.appendChild(letterHeader);
+            letter.appendChild(letterContent);
+            letterContent.appendChild(closeBtn);
+            letterContainer.appendChild(letter);
+            document.body.appendChild(letterContainer);
+        }
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            // Reset button positions on orientation change
+            noBtn.style.position = '';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            noBtn.style.zIndex = '';
+        });
+    </script>
+</body>
+</html>
